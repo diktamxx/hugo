@@ -21,6 +21,7 @@
         {{ if ne .MediaType.SubType "svg" }}
           width="{{ $width }}" height="{{ $height }}"
         {{ end }}
+        {{ with $class }}class="{{ . }}"{{ end }}
         {{ with $alt }}alt="{{ . }}"{{ end }}
         {{ with $lazy }}loading="lazy" decoding="async"{{ end }}
       />
