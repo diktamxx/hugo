@@ -14,14 +14,25 @@
       >
         <!-- diktam 给img添加默认alt：cover -->
         {{ if hugo.IsDevelopment }}
-          {{/* 开发模式不生成缩略图，直接用原图，加快 hugo serve */}}
-          <img
-            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
-            class="w-24 rounded-md sm:w-40"
-            src="{{ .RelPermalink }}"
-            width="{{ .Width }}" height="{{ .Height }}"
-            {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
-          />
+          {{/* 开发模式不生成缩略图，直接用原图并按 4:3 裁切显示，加快 hugo serve */}}
+          {{ if eq .MediaType.SubType "svg" }}
+            <img
+              alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
+              class="w-24 max-w-[6rem] max-h-[4.5rem] rounded-md sm:max-h-[7.5rem] sm:w-40
+              sm:max-w-[10rem]"
+              src="{{ .RelPermalink }}"
+              {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
+            />
+          {{ else }}
+            <img
+              alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
+              class="w-24 rounded-md sm:w-40"
+              style="aspect-ratio: 4 / 3; object-fit: cover"
+              src="{{ .RelPermalink }}"
+              width="160" height="120"
+              {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
+            />
+          {{ end }}
         {{ else }}
           <img
             alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
