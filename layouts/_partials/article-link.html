@@ -13,21 +13,32 @@
         aria-label="{{ $.Title | emojify }}"
       >
         <!-- diktam 给img添加默认alt：cover -->
-        <img
-          alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
-          {{ if eq .MediaType.SubType "svg" }}
-            class="w-24 max-w-[6rem] max-h-[4.5rem] rounded-md sm:max-h-[7.5rem] sm:w-40
-            sm:max-w-[10rem]" src="{{ .Permalink }}"
-          {{ else }}
-            class="w-24 rounded-md sm:w-40" srcset="
-            {{- (.Fill "160x120 smart").Permalink }}
-            160w, {{- (.Fill "320x240 smart").Permalink }} 2x"
-            src="{{ (.Fill "160x120 smart").Permalink }}" width="160" height="120"
-          {{ end }}
-          {{ if $.Site.Params.enableImageLazyLoading | default true }}
-            loading="lazy"
-          {{ end }}
-        />
+        {{ if hugo.IsDevelopment }}
+          {{/* 开发模式不生成缩略图，直接用原图，加快 hugo serve */}}
+          <img
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
+            class="w-24 rounded-md sm:w-40"
+            src="{{ .RelPermalink }}"
+            width="{{ .Width }}" height="{{ .Height }}"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}loading="lazy"{{ end }}
+          />
+        {{ else }}
+          <img
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "cover" }}"
+            {{ if eq .MediaType.SubType "svg" }}
+              class="w-24 max-w-[6rem] max-h-[4.5rem] rounded-md sm:max-h-[7.5rem] sm:w-40
+              sm:max-w-[10rem]" src="{{ .Permalink }}"
+            {{ else }}
+              class="w-24 rounded-md sm:w-40" srcset="
+              {{- (.Fill "160x120 smart").Permalink }}
+              160w, {{- (.Fill "320x240 smart").Permalink }} 2x"
+              src="{{ (.Fill "160x120 smart").Permalink }}" width="160" height="120"
+            {{ end }}
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}
+              loading="lazy"
+            {{ end }}
+          />
+        {{ end }}
       </a>
     </div>
   {{- end }}
