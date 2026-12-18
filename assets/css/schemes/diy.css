@@ -39,17 +39,17 @@
   --color-primary-900: 150, 34, 37;
   --color-primary-950: 100, 18, 20; */
   
-  --color-primary-50: 231, 243, 245;   /* #E7F3F5 */
-  --color-primary-100: 204, 232, 237;  /* #CCE8ED */
-  --color-primary-200: 161, 215, 223;  /* #A1D7DF */
-  --color-primary-300: 108, 190, 203;  /* #6CBECB */
-  --color-primary-400: 65, 160, 179;   /* #41A0B3 */
-  --color-primary-500: 44, 130, 152;   /* #2C8298 */
-  --color-primary-600: 37, 108, 128;   /* #256C80 */
-  --color-primary-700: 44, 91, 102;    /* #2C5B66 */ /* 主色 */
-  --color-primary-800: 35, 73, 82;     /* #234952 */
-  --color-primary-900: 27, 56, 63;     /* #1B383F */
-  --color-primary-950: 18, 37, 42;     /* #12252A */
+  --color-primary-50: 242, 240, 249;   /* #F2F0F9 */
+  --color-primary-100: 229, 226, 244;  /* #E5E2F4 */
+  --color-primary-200: 200, 193, 230;  /* #C8C1E6 */
+  --color-primary-300: 175, 164, 218;  /* #AFA4DA */
+  --color-primary-400: 151, 137, 210;  /* #9789D2 */
+  --color-primary-500: 114, 96, 190;   /* #7260BE */
+  --color-primary-600: 75, 61, 133;    /* #4B3D85 */
+  --color-primary-700: 43, 35, 76;     /* #2B234C */ /* 主色 */
+  --color-primary-800: 32, 27, 55;     /* #201B37 */
+  --color-primary-900: 25, 21, 40;     /* #191528 */
+  --color-primary-950: 17, 15, 26;     /* #110F1A */
 
   /* Gray */
   --color-secondary-50: 245, 245, 245;
